@@ -1,0 +1,97 @@
+/* robot-style lettering, and all text and boxes 40% smaller.
+   Every rem size shrinks through --size; change that one number to resize the site.
+   Nothing goes under 12px, so small text stays readable. */
+@font-face { font-family: "Orbitron"; font-weight: 400 900; font-display: swap; src: url(../fonts/orbitron.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 400; font-display: swap; src: url(../fonts/chakra-400.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 600; font-display: swap; src: url(../fonts/chakra-600.woff2) format("woff2"); }
+@font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url(../fonts/chakra-700.woff2) format("woff2"); }
+
+:root { --size: .6; --z: 1; --k: 1; --px: calc(1px * var(--z) * var(--k)); --head: 5.2rem; --display: "Orbitron", system-ui, sans-serif; --body: "Chakra Petch", system-ui, sans-serif; font-size: calc(100% * var(--size) * var(--z)); }
+body { font-size: max(calc(12 * var(--px)), 1.0625rem); }
+h1, h2, h3, .result b { letter-spacing: 0 !important; }
+body[data-concept="c"] h1 { font-size: clamp(3.4rem, calc(12vw * var(--size)), 12.5rem); line-height: 1.02; }
+body[data-concept="c"] #hero .lead { font-size: max(calc(13 * var(--px)), min(1.7rem, calc(1.8vw * var(--size)))); }
+.lead, .big, #page .big { font-size: max(calc(13 * var(--px)), 1.35rem); }
+#page h3 { font-size: max(calc(13 * var(--px)), 1.2rem); } .role { font-size: max(calc(14 * var(--px)), 1.7rem); }
+.brand { font-size: max(calc(12 * var(--px)), 1.1rem); letter-spacing: .02em; }
+
+/* small text: 12px floor */
+.top, .tag, .look, .btn, .search input, #hits li small, #path, #say, #loader span, .flow li, .go, .tile, .links, .uses, .when { font-size: max(calc(12 * var(--px)), .95rem); }
+.tile b, .jobs b { font-size: max(calc(13 * var(--px)), 1.4rem); } .jobs summary { grid-template-columns: calc(104 * var(--px)) 1fr; } .jobs details > p { padding-left: calc(calc(104 * var(--px)) + 1rem); }
+.mail { font-size: max(calc(14 * var(--px)), 2rem); }
+.skills > div { grid-template-columns: calc(132 * var(--px)) 1fr; }
+#hero .role { margin-top: 2.4rem; }
+#hits { width: max(19rem, calc(200 * var(--px))); } .search input { width: max(11.5rem, calc(110 * var(--px))); }
+
+
+/* boxes */
+#page .grid { max-width: min(100%, max(calc(100% * var(--size)), calc(560 * var(--px)))); grid-template-columns: repeat(auto-fill, minmax(min(calc(190 * var(--px)), 100%), 1fr)); }
+#page .grid.wide { grid-template-columns: 1fr 1fr; }
+.tile { border-radius: 9px; } .tile .chart { height: calc(17vh * var(--size)); min-height: calc(72 * var(--px)); }
+.split { max-width: min(100%, max(calc(100% * var(--size)), calc(780 * var(--px)))); gap: 2.5vw; } .split .chart { height: calc(42vh * var(--size)); border-radius: 9px; }
+[data-concept="c"] .art { flex: 0 0 calc(51vw * var(--size)); height: calc(62vh * var(--size)); border-radius: 9px; }
+[data-concept="c"] .proj { justify-content: flex-start; }
+[data-concept="c"] .proj:nth-of-type(even) { justify-content: flex-end; }
+.look, .btn, .search input { border-radius: 5px; }
+#story { width: min(40rem, 100vw); }
+
+@media (max-width: 820px) {
+  .search input { width: 31vw; } #hits { width: auto; } .look, .btn, .search input, #path button { min-height: 28px; }
+  #page .grid, #page .grid.wide, .split { max-width: none; } #page .grid.wide { grid-template-columns: 1fr 1fr; gap: .9rem; }
+  .split .chart { height: 40vw; }
+  [data-concept="c"] .art { flex: none; width: 60%; height: 36vw; }
+  #path { row-gap: 0; } #path button { padding: 0; min-height: 22px; } #path li + li::before { margin-left: 1.7em; } #path li + li::after { left: .35em; width: 1em; }
+}
+
+/* the looping watermark behind project, skill and certification pages */
+#mark { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .3; -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / .3) 25%, #000 62%); mask-image: linear-gradient(90deg, rgb(0 0 0 / .3) 25%, #000 62%); }
+[data-theme="light"] #mark { opacity: .36; }
+body:not([data-mode="page"]) #mark, #mark[hidden] { display: none; }
+video.chart { display: block; object-fit: contain; background: #0d0c10; } .split video.chart { height: auto; aspect-ratio: 16 / 9; }
+@media (max-width: 820px) { #mark { opacity: .17; -webkit-mask-image: none; mask-image: none; } [data-theme="light"] #mark { opacity: .2; } }
+#look { border: 0; background: none; padding: 0; width: 28px; height: 28px; display: grid; place-items: center; flex: none; }
+#look:hover { color: var(--amber); background: none; }
+#look svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+#net { top: 3rem; bottom: 0; }
+
+/* ---------- every screen ----------
+   --z enlarges everything on very big screens, --k makes small text a little bigger on phones, --head is the header's height */
+#view { display: flex; flex-direction: column; padding-top: var(--head); }
+#bar { position: relative; inset: auto; margin: 0 6vw .4rem; flex: none; }
+#page { position: relative; inset: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+#look, #menu { width: calc(28 * var(--px)); height: calc(28 * var(--px)); }
+#look svg, #menu svg { width: calc(16 * var(--px)); height: calc(16 * var(--px)); }
+#menu { display: none; place-items: center; flex: none; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+#menu svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+@media (min-width: 2200px) { :root { --z: 1.25; } }
+@media (min-width: 2900px) { :root { --z: 1.6; } }
+@media (min-width: 3600px) { :root { --z: 2; } }
+
+@media (max-width: 820px) {
+  :root { --k: 1.15; --head: 52px; }
+  .top { padding: 8px 4vw; gap: 6px; } .brand { font-size: 12.5px; }
+  .search { flex: 0 1 220px; min-width: 0; } .search input { width: 100%; min-width: 0; }
+  #menu { display: grid; }
+  .top nav.open { display: grid; gap: 0; position: absolute; right: 4vw; top: calc(100% - 2px); min-width: 170px; padding: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .top nav.open a { padding: 10px 12px; border-radius: 5px; } .top nav.open a:hover { background: var(--bg); }
+  #hits { top: calc(100% - 2px); }
+  #bar { margin-inline: 4vw; } #bar #path { flex: 1 1 100%; }
+}
+/* phones held sideways: one row of controls, so the page keeps its space */
+@media (max-height: 480px) {
+  #bar { flex-wrap: nowrap; } #bar #path { order: 0; flex: 1 1 auto; width: auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  #bar .btn { flex: none; } body[data-concept="c"] #hero { padding-block: 56px 20px; } #hero .role { margin-top: 1.2rem; }
+}
+/* fingers: bigger places to tap, and no zooming in when the search box is used */
+@media (pointer: coarse) {
+  :root { --head: 58px; }
+  #look, #menu { width: 40px; height: 40px; } #look svg, #menu svg { width: 20px; height: 20px; }
+  .btn, .search input { min-height: 40px; } .btn { display: inline-flex; align-items: center; } .search input { font-size: 16px; padding-inline: 10px; }
+  .brand, .top nav a, .links a, .mail, .go { display: inline-flex; align-items: center; min-height: 40px; }
+  #path button { min-height: 32px; min-width: 24px; } .skills dd button { padding: 7px 1px; } .jobs summary { padding-block: 6px; }
+  .tile:hover { transform: none; }
+}
+@media (pointer: coarse) and (max-width: 340px) { .top { gap: 2px; } .brand { font-size: 11.5px; } #look, #menu { width: 34px; } }
+@media (max-width: 340px) { .mail { font-size: 5.6vw; } } .mail { overflow-wrap: anywhere; }
+@media (max-width: 820px), (max-height: 480px) { [data-mode="page"] #say { opacity: 0; animation: none; } } /* still read aloud, but not over the page */
+@media (max-width: 340px) { .skills > div { grid-template-columns: 1fr; gap: 0; } }
